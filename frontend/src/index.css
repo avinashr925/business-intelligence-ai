@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #F9F7FC;
+    --card: #FFFFFF;
+    --lavender: #EEE4F9;
+    --lavender-light: #F5EEFC;
+    --lavender-dark: #E2D4F2;
+    --primary-violet: #67379C;
+    --bright-violet: #894FBE;
+    --deep-violet: #4E2779;
+    --text: #261F33;
+    --muted-text: #696077;
+    --border: #D8CBE5;
+    --border-light: #E9E0F2;
+    --success: #359769;
+    --warning: #D6802B;
+    --danger: #CD495B;
+    --info: #4676BE;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Custom Clean Scrollbar for light theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F9F7FC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8CBE5;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #894FBE;
+}
+
+/* Custom selection */
+::selection {
+  background-color: #EEE4F9;
+  color: #67379C;
+}
+
+/* Subtle animation classes */
+.card-hover-effect {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-hover-effect:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -4px rgba(103, 55, 156, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.03);
+  border-color: #894FBE;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
